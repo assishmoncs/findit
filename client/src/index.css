@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    @apply bg-white/85 backdrop-blur-md border-b border-slate-200/80;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(circle at 75% 25%, rgba(20, 184, 166, 0.18), transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.12), transparent 45%),
+      linear-gradient(180deg, #07111F 0%, #0B192C 55%, #10233E 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

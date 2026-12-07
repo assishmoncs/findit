@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /how-it-works
+Allow: /features
+Allow: /for-colleges
+Allow: /privacy
+Allow: /terms
+
+Disallow: /app/
+Disallow: /college-admin/
+Disallow: /platform-admin/
+Disallow: /api/
+Disallow: /c/*/login
+Disallow: /c/*/register
+Disallow: /forgot-password
+Disallow: /reset-password
+
+Sitemap: http://localhost:8080/sitemap.xml

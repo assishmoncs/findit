@@ -1,0 +1,16 @@
+{
+  "name": "FindIt – Multi-College Smart Lost & Found",
+  "short_name": "FindIt",
+  "description": "One platform. Multiple colleges. Lost things found.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

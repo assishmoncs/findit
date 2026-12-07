@@ -1,0 +1,186 @@
+openapi: 3.0.3
+info:
+  title: FindIt Multi-College Smart Lost & Found API
+  version: 1.0.0
+  description: Versioned REST API for FindIt with multi-tenant isolation, weighted item matching, atomic claim verification, and MongoDB analytics.
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Docker Compose (Nginx Reverse Proxy)
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: findit_token
+paths:
+  /health:
+    get:
+      summary: Health & MongoDB connectivity status
+      responses:
+        '200': { description: Healthy }
+  /public/colleges:
+    get:
+      summary: List active colleges (public directory)
+      responses:
+        '200': { description: Active colleges }
+  /auth/register:
+    post:
+      summary: Register campus user using college code
+      responses:
+        '201': { description: Registered or pending approval }
+  /auth/login:
+    post:
+      summary: College user / admin login
+      responses:
+        '200': { description: Authenticated }
+  /auth/platform-login:
+    post:
+      summary: Isolated Platform Admin login
+      responses:
+        '200': { description: Platform Admin authenticated }
+  /auth/logout:
+    post:
+      summary: Clear authentication cookie
+      responses:
+        '200': { description: Logged out }
+  /auth/me:
+    get:
+      summary: Fetch authenticated user & college context
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Session details }
+  /platform/colleges:
+    get:
+      summary: List all colleges (Platform Admin)
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Colleges with tenant counts }
+    post:
+      summary: Create college tenant & initial College Admin
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '201': { description: College created }
+  /platform/analytics:
+    get:
+      summary: Platform-wide aggregation statistics
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Platform metrics }
+  /college/profile:
+    get:
+      summary: Current college profile
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: College profile }
+    patch:
+      summary: Update college profile & registration policy (College Admin)
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Updated }
+  /college/locations:
+    get:
+      summary: List hierarchical campus locations
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Locations list }
+    post:
+      summary: Create campus location (College Admin)
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '201': { description: Location created }
+  /reports:
+    get:
+      summary: Search, filter, sort & paginate tenant reports
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Paginated reports }
+    post:
+      summary: Submit LOST or FOUND report & run Smart Matching Engine
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '201': { description: Report created }
+  /reports/{id}:
+    get:
+      summary: Report detail (privateVerification restricted to owner/admin)
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Report detail }
+    patch:
+      summary: Update report & recalculate matches
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Updated }
+    delete:
+      summary: Soft-delete report & remove orphaned uploads
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Soft-deleted }
+  /reports/{id}/matches:
+    get:
+      summary: Top 5 ranked smart matches for a report
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Matches with score breakdown }
+  /matches:
+    get:
+      summary: List user or college smart matches
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Matches list }
+  /matches/{id}:
+    get:
+      summary: Single match with full weighted breakdown
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Match details }
+  /matches/{id}/dismiss:
+    patch:
+      summary: Dismiss suggested match
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Match dismissed }
+  /claims:
+    post:
+      summary: Submit ownership verification claim
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '201': { description: Claim submitted }
+    get:
+      summary: List college claims with private clues (College Admin)
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Claims list }
+  /claims/mine:
+    get:
+      summary: List authenticated user's claims
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: User claims }
+  /claims/{id}/review:
+    patch:
+      summary: Approve (atomic reserve), reject, or mark under review
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Claim reviewed }
+  /claims/{id}/complete:
+    patch:
+      summary: Confirm physical handover & mark reports RETURNED
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Handover completed }
+  /notifications:
+    get:
+      summary: List in-app notifications & unread count
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: Notifications }
+  /admin/analytics:
+    get:
+      summary: College MongoDB aggregation analytics
+      security: [{ bearerAuth: [] }, { cookieAuth: [] }]
+      responses:
+        '200': { description: College analytics }

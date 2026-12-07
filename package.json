@@ -1,0 +1,40 @@
+{
+  "name": "findit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FindIt – A Multi-College Smart Lost and Found Management Platform",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "test:server": "npm --prefix server run test",
+    "test:matching": "node server/tests/matchingEngine.standalone.test.mjs",
+    "test:e2e": "npx playwright test",
+    "seed": "npm --prefix server run seed",
+    "explain:queries": "npm --prefix server run explain:queries",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:reset": "docker compose down -v",
+    "docker:export-offline": "bash scripts/export-offline-images.sh"
+  },
+  "keywords": [
+    "lost-and-found",
+    "campus",
+    "college",
+    "multi-tenant",
+    "mongodb",
+    "nosql",
+    "react",
+    "nodejs",
+    "express",
+    "javascript",
+    "docker",
+    "docker-compose",
+    "full-stack",
+    "web-application",
+    "item-matching"
+  ],
+  "license": "MIT"
+}
